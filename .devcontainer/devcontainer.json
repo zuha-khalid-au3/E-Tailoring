@@ -4,7 +4,6 @@
   "features": {
     "ghcr.io/devcontainers/features/github-cli:1": {}
   },
-  "postCreateCommand": "cd server && npm ci && cd ../client && npm ci",
   "forwardPorts": [4000, 8081],
   "portsAttributes": {
     "4000": {
