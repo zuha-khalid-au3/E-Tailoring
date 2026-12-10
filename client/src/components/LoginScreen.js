@@ -1,15 +1,20 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, TextInput, TouchableOpacity, ImageBackground } from 'react-native';
+import { View, Text, StyleSheet, TextInput, TouchableOpacity, ImageBackground, Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { login } from '../services/api';
 
 const LoginScreen = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const navigation = useNavigation();
 
-  const handleSignIn = () => {
-    // Implement sign in logic here
-    console.log('Sign in with:', email, password);
+  const handleSignIn = async () => {
+    try {
+      await login(email, password);
+      navigation.navigate('SelectGender');
+    } catch (error) {
+      Alert.alert('Sign in failed', error.response?.data?.error || 'Start the API and check your credentials.');
+    }
   };
 
   const handleRequestOTP = () => {

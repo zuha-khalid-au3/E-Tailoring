@@ -8,7 +8,7 @@ import { setCapturedImage } from '../redux/store';
 
 export default function CameraScreen() {
   const [permission, requestPermission] = useCameraPermissions();
-  const [type, setType] = useState('back');
+  const [facing, setFacing] = useState('back');
   const cameraRef = useRef(null);
   const navigation = useNavigation();
   const dispatch = useDispatch();
@@ -62,7 +62,8 @@ export default function CameraScreen() {
         />
         <View style={styles.buttonContainer}>
           <TouchableOpacity style={styles.button} onPress={() => {
-            const screenshot = cameraRef.current.getScreenshot();
+            const screenshot = cameraRef.current?.getScreenshot();
+            if (!screenshot) return;
             console.log(screenshot);
             confirmAndNavigate({ uri: screenshot });
           }}>
@@ -91,7 +92,7 @@ export default function CameraScreen() {
     <View style={styles.container}>
       <CameraView
         style={styles.camera}
-        type={type}
+        facing={facing}
         ref={cameraRef}
       >
         <View style={styles.overlay}>

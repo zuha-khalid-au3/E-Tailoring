@@ -1,0 +1,31 @@
+{
+  "name": "E-Tailoring",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-20-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "postCreateCommand": "cd server && npm ci && cd ../client && npm ci",
+  "forwardPorts": [4000, 8081],
+  "portsAttributes": {
+    "4000": {
+      "label": "E-Tailoring API",
+      "onAutoForward": "notify"
+    },
+    "8081": {
+      "label": "Expo development server",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}
